@@ -52,3 +52,91 @@ not(2,4)             // must not be 2 or 4
 not("foo")           // must not be 'foo'
 ```
 
+## Expression
+
+### Addition
+
+_Supported types:_ number, string, day-time-duration, year-month-duration
+
+```
+2 + 3                                                    // 5
+
+"foo" + "bar"                                            // "foobar"
+
+duration("P1D") + duration("PT6H")                       // P1DT6H
+
+duration("PT1H") + date and time("2017-01-10T10:30:00")  // 2017-01-10T11:30:00
+
+duration("PT1H") + time("10:30:00")                      // 11:30:00
+
+duration("P2M") + duration("P3M")                        // P5M
+
+duration("P1M") + date and time("2017-01-10T10:30:00")   // 2017-02-10T10:30:00
+```
+
+### Subtraction 
+
+_Supported types:_ number, time, date-time, day-time-duration, year-month-duration
+
+```
+5 - 3                                                                         // 2
+
+time("10:30:00") - time("09:00:00")                                           // PT1H30M
+
+date and time("2017-01-10T10:30:00") - date and time("2017-01-01T10:00:00")   // P9DT30M
+
+duration("P1Y") - duration("P3M")                                             // P9M
+
+date and time("2017-01-10T10:30:00") - duration("P1M")                        // 2016-12-10T10:30:00
+
+duration("PT6H") - duration("PT2H")                                           // PT4H
+
+date and time("2017-01-10T10:30:00") - duration("PT1H")                       // 2017-01-10T09:30:00
+
+time("10:30:00") - duration("PT1H")                                           // 09:30:00
+```
+
+### Multiplication
+
+_Supported types:_ number, day-time-duration, year-month-duration
+
+```
+5 * 3                                            // 15
+
+3 * duration("P2Y")                              // P6Y 
+
+3 * duration("P1D")                              // P3D
+```
+
+### Division 
+
+_Supported types:_ number, day-time-duration, year-month-duration
+
+```
+6 / 2                                            // 3
+
+duration("P1Y") / 2                              // P6M
+
+duration("P1D") / 4                              // PT6H
+```
+
+### Exponentiation 
+
+_Supported types:_ number
+
+```
+2 ** 3                                           // 8
+```
+
+
+------
+
+  * if-then-else
+  * disjunction and conjunction
+  * comparison (compare operators, 'between x and y', 'x in y') 
+  * list expressions ('some', 'every', 'for', filter)
+  * path expression (access context, transform list of contextes)
+  * function definition (FEEl + Java)
+  * function invocation (positional + named parameters)
+  * instance of (for build-in types)
+  * simple positive unary test (as expression)
