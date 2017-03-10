@@ -128,12 +128,52 @@ _Supported types:_ number
 2 ** 3                                           // 8
 ```
 
+### Comparison
+
+| operator | supported types | example |
+|----------|-----------------|---------|
+| equal to | _all_ | x = 2 |
+| not equal to  | _all_ | x != "foo" |
+| less than | number, date, time, date-time, year-month-duration, day-time-duration  | x < 2017-01-01 |
+| less than or equal | number, date, time, date-time, year-month-duration, day-time-duration | x <= P2Y |
+| greater than | number, date, time, date-time, year-month-duration, day-time-duration |x > 10:00 |
+| greater than or equal | number, date, time, date-time, year-month-duration, day-time-duration | x >= PT3H |
+| between | number, date, time, date-time, year-month-duration, day-time-duration | x between 3 and 9 |
+
+### Disjunction and Conjunction
+
+Combine boolean values.
+
+```
+true and true                                  // true
+
+true and false                                 // false
+
+true or false                                  // true
+
+false or false                                 // false
+```
+
+### If Expression
+
+```
+if (x < 5) then "low" else "high"
+```
+
+### Evaluate Unary Test
+
+Check if a variable satisfies a given unary test.
+
+```
+x in (2..4)
+
+x in < 3
+```
+
 
 ------
 
-  * if-then-else
-  * disjunction and conjunction
-  * comparison (compare operators, 'between x and y', 'x in y') 
+  * 'x in y') 
   * list expressions ('some', 'every', 'for', filter)
   * path expression (access context, transform list of contextes)
   * function definition (FEEl + Java)
