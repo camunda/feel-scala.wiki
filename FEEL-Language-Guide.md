@@ -146,11 +146,9 @@ Combine boolean values.
 
 ```
 true and true                                  // true
-
 true and false                                 // false
 
 true or false                                  // true
-
 false or false                                 // false
 ```
 
@@ -158,6 +156,47 @@ false or false                                 // false
 
 ```
 if (x < 5) then "low" else "high"
+```
+
+### List Expressions
+
+Special operators for lists: for, some, every, filter
+
+```
+for x in [1,2] return x * 2                    // [2,4]
+for x in [1,2], y in [3,4] return x * y        // [3,4,6,8]
+
+some x in [1,2,3] satisfies x > 2              // true
+some x in [1,2,3] satisfies x > 3              // false
+some x in [1,2], y in [2,3] satisfies x < y    // true
+
+every x in [1,2,3] satisfies x >= 1            // true
+every x in [1,2,3] satisfies x >= 2            // false
+every x in [1,2], y in [2,3] satisfies x < y   // false
+
+[1,2,3,4][item > 2]                            // [3,4]
+```
+
+### Context Expressions
+
+A value of a context can be accessed by key via '.' operator (i.e. path express).
+
+```
+{ a : 1 }.a                                              // 1
+
+{ a : { b : "foo" } }.a                                  // { b : "foo" }
+
+{ a : { b : "bar" } }.a.b                                // "bar"
+
+{ a : 1, b : 2, c: (a+b) }.c                             // 3
+```
+
+Special path and filter expression for a list of contextes.
+
+```
+[ { a : "foo", b : 5 }, { a : "bar", b : 10} ].a         // ["foo", "bar"]
+
+[ { a : "foo", b : 5},  { a : "bar", b : 10} ][b > 7]    // { a : "bar", b : 10 }
 ```
 
 ### Evaluate Unary Test
@@ -170,13 +209,40 @@ x in (2..4)
 x in < 3
 ```
 
+### Instance-Of
 
-------
+```
+"foo" instance of number                            // false
+"bar" instance of string                            // true
+```
 
-  * 'x in y') 
-  * list expressions ('some', 'every', 'for', filter)
-  * path expression (access context, transform list of contextes)
-  * function definition (FEEl + Java)
-  * function invocation (positional + named parameters)
-  * instance of (for build-in types)
-  * simple positive unary test (as expression)
+### Functions
+
+You can define a new function by
+
+```
+{
+    add : function(x,y) x + y
+}
+```
+
+This function can be invoked with positional or named parameters
+
+```
+add(1,2)
+
+// or
+
+add(x:1, y:2)
+```
+
+It is also possible to define an external function which calls a Java method.
+
+```
+function(x,y) external { 
+    java: { 
+        class: "java.lang.Math", 
+        method_signature: "max(int, int)" 
+    } 
+}
+```
