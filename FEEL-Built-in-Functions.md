@@ -14,7 +14,7 @@
 | number(from) | string | convert to number | number("1500.5") = 1500.5|
 | string(from) | _any_ | convert to string | string(1.1) = "1.1" |
 | duration(from) | string | convert to day-time-/ year-month-duration | duration("P2Y4M") = P2Y4M |
-| years_and_months_duration(from, to) | dates | convert to year-month-duration | years_and_months_duration(date("2011-12-22"), date("2013-08-24")) = P1Y8M |
+| years_and_months_duration(from, to) | dates | year-month-duration between _from_ and _to_ | years_and_months_duration(date("2011-12-22"), date("2013-08-24")) = P1Y8M |
 
 ## Boolean Functions 
 
