@@ -12,6 +12,12 @@ val a = new A("bar")
 ```
 
 ```
+// converted context from object
+{
+    "bar" : "bar",
+    "foo" : function() "foo"    
+}
+
 // access field
 a.bar                                 // "bar"
 
