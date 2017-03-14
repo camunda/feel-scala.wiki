@@ -14,12 +14,12 @@ class CustomFunctionProvider extends FunctionProvider {
   
     val functions: Map[(String, Int), ValFunction] = Map(
         ("foo", 1) -> ValFunction(
-                           params = List("x"), 
-                           invoke = { case List(ValNumber(x)) => ValNumber(x + 1) } )
+             params = List("x"), 
+             invoke = { case List(ValNumber(x)) => ValNumber(x + 1) } )
     )
       
     def getFunction(functionName: String, argumentCount: Int): Option[ValFunction] = 
-                                                       functions.get((functionName, argumentCount))
+             functions.get((functionName, argumentCount))
   
 }
 ```
@@ -29,9 +29,9 @@ You can also provide functions of unary tests which takes the input value as fir
 ```scala
 val functions: Map[(String, Int), ValFunction] = Map(
     ("isBlack", 0) -> ValFunction(
-                           params = List(), 
-                           invoke = { case List(ValString(s)) => if(s == "black") ValBoolean(true) else ValBoolean(false) }, 
-                           requireInputVariable = true)
+            params = List(), 
+            invoke = { case List(ValString(s)) => if(s == "black") ValBoolean(true) else ValBoolean(false) }, 
+            requireInputVariable = true)
 )
 ```
 
