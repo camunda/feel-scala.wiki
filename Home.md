@@ -2,7 +2,7 @@
 
 ### FEEL language
 
-* [Language Guide](./../FEEL-Language-Guide)
+* [Language Guide](./FEEL-Language-Guide)
 * [Built-in Functions](./../FEEL-Builtin-Functions)
 * [Grammar](./../FEEL-Grammar)
 
