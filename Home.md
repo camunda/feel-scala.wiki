@@ -3,10 +3,10 @@
 ### FEEL language
 
 * [Language Guide](./FEEL-Language-Guide)
-* [Built-in Functions](./../FEEL-Builtin-Functions)
-* [Grammar](./../FEEL-Grammar)
+* [Built-in Functions](./FEEL-Builtin-Functions)
+* [Grammar](./FEEL-Grammar)
 
 ### Extend the engine
 
-* [Java Interop](./../Java-Interop)
-* [Function Provider SPI](./../Function-Provider-SPI) 
+* [Java Interop](./Java-Interop)
+* [Function Provider SPI](./Function-Provider-SPI) 
