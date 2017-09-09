@@ -17,7 +17,7 @@
 
 ## Unary Tests
 
-Used for an input entry of a decision table. The value of the input expression is used as the first argument. The result must be a neither true or false.
+Used for an **input entry** of a decision table. The value of the input expression is used **implicitly** as first argument. The result must be either true or false.
 
 ### Compare Operators
 
@@ -53,6 +53,9 @@ not("foo")           // must not be 'foo'
 ```
 
 ## Expression
+
+Can be used for all other expressions, e.g. in a decision table as input expression or output entry. If you want to use an expression for an **input entry** (because _unary tests_ is too limited) then you have to change the expression language to _feel-scala_.
+An expression takes no implicit arguments like _unary tests_.
 
 ### Addition
 
