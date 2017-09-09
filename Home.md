@@ -8,6 +8,7 @@
 
 ### Extend the engine
 
+* [Camunda Functions](./Camunda-Functions)
 * [Java Interop](./Java-Interop)
 * [Function Provider SPI](./Function-Provider-SPI) 
 * [Value Mapper SPI](./Value-Mapper-SPI) 
