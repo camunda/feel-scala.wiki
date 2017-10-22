@@ -45,21 +45,21 @@
 |----------|-----------|-------------|---------|
 | list_contains(list, element) | list, _any_ | check if list contain the _element_ | list_contains([1,2,3], 2) = true |
 | count(list)| list | size of list | count([1,2,3]) = 3 |
-| min(list) | list of numbers | return the minimum | min([1,2,3]) = 1 |
-| max(list) | list of numbers | return the maximum | max([1,2,3]) = 3 |
-| sum(list) | list of numbers | return the sum | sum([1,2,3]) = 6 |
-| mean(list) | list of numbers | return arithmetic mean (average) | mean([1,2,3]) = 2 |
-| and(list) | list of boolean | boolean conjunction | and([true,false]) = false |
-| or(list) | list of boolean | boolean disjunction | or([false,true]) = true |
+| min(list) | list of numbers | return the minimum | min([1,2,3]) = 1, min(1,2,3) = 1 |
+| max(list) | list of numbers | return the maximum | max([1,2,3]) = 3, max(1,2,3) = 3 |
+| sum(list) | list of numbers | return the sum | sum([1,2,3]) = 6, sum(1,2,3) = 6 |
+| mean(list) | list of numbers | return arithmetic mean (average) | mean([1,2,3]) = 2, mean(1,2,3) = 2 |
+| and(list) | list of boolean | boolean conjunction | and([true,false]) = false, and(false,null,true) = false |
+| or(list) | list of boolean | boolean disjunction | or([false,true]) = true, or(false,null,true) = true |
 | sublist(list, start position) | list, number | list starting at _position_ | sublist([1,2,3], 2) = [2,3] |
 | sublist(list, start position, length) | list, number, number | list with _length_ starting at _postion_ | sublist([1,2,3], 1, 2) = [1,2] |
-| append(list, item) | list, _any_ | return new list with item | append([1,2], 3) = [1,2,3] |
-| concatenate(list, other) | list, list | return new list of both lists | concatenate([1,2],[3]) = [1,2,3] |
+| append(list, items) | list, _any_ | return new list with item | append([1], 2, 3) = [1,2,3] |
+| concatenate(lists) | list of lists | return new list of both lists | concatenate([1,2],[3]) = [1,2,3] |
 | insert_before(list, position, newItem) | list, number, _any_ | return new list with _newItem_ inserted at position | insert_before([1,3],1,2) = [1,2,3] |
 | remove(list, position) | list, number | list without item | remove([1,2,3], 2) = [1,3] |
 | reverse(list) | list | reverse the list | reverse([1,2,3]) = [3,2,1] |
 | index_of(list, match) | list, _any_ | return ascending list of positions containing _match_ | index_of([1,2,3,2],2) = [2,4] |
-| union(list, other) | list, list | concatenate with duplicate removal | union([1,2],[2,3]) = [1,2,3] |
+| union(lists) | list of lists | concatenate with duplicate removal | union([1,2],[2,3]) = [1,2,3] |
 | distinct_values(list) | list | duplicate removal list | distinct_values([1,2,3,2,1]) = [1,2,3] |
 | flatten(list) | list | flatten nested lists | flatten(\[\[1,2],\[\[3]], 4]) = [1,2,3,4] |
 | sort(list, precedes) | list, function => boolean | return the list sorted by given function | sort(list: [3,1,4,5,2], precedes: function(x,y) x < y) = [1,2,3,4,5] |
