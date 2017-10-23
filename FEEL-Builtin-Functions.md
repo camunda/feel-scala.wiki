@@ -5,8 +5,8 @@
 | date(from) | string | convert to date | date("2012-12-25") = 2012-12-25 |
 | date(from) | date-time | convert to date | date(date and time("2012-12-25T11:00:00")) = 2012-12-25 |
 | date(year, month, day) | numbers | convert to date | date(2012, 12, 25) = date("2012-12-25") |
-| date_and_time(date, time) | (date/date-time, time) | creates a date time from given date and time | date_and_time(date("2012-12-24"),time("T23:59:00")) = 2012-12-24T23:59:00 |
-| date_and_time(from) | string | convert from to date-time | date_and_time("2012-12-24T23:59:00") = 2012-12-24T23:59:00 |
+| date and time(date, time) | (date/date-time, time) | creates a date time from given date and time | date and time(date("2012-12-24"),time("T23:59:00")) = 2012-12-24T23:59:00 |
+| date and time(from) | string | convert from to date-time | date and time("2012-12-24T23:59:00") = 2012-12-24T23:59:00 |
 | time(from) | string | convert to time | time("23:59:00") = 23:59:00 |
 | time(from) | date-time | convert to time (ignoring date components) | time(date and time("2012-12-25T11:00:00")) = 11:00:00 |
 | time(hour, minute, second) | numbers | convert to time | time(23, 59, 0) = 23:59:00 |
@@ -14,7 +14,7 @@
 | number(from) | string | convert to number | number("1500.5") = 1500.5|
 | string(from) | _any_ | convert to string | string(1.1) = "1.1" |
 | duration(from) | string | convert to day-time-/ year-month-duration | duration("P2Y4M") = P2Y4M |
-| years_and_months_duration(from, to) | dates | year-month-duration between _from_ and _to_ | years_and_months_duration(date("2011-12-22"), date("2013-08-24")) = P1Y8M |
+| years and months duration(from, to) | dates | year-month-duration between _from_ and _to_ | years and months duration(date("2011-12-22"), date("2013-08-24")) = P1Y8M |
 
 ## Boolean Functions 
 
@@ -28,22 +28,22 @@
 |----------|-----------|-------------|---------|
 | substring(string, start position) | string, number | return characters starting at _start position_ | substring("foobar",3) = "obar" |
 | substring(string, start position, length) | string, number, number | return _length_ characters starting at _start position_ | substring("foobar",3,3) = "oba" |
-| string_length(string) | string | return length of string | string_length("foo") = 3 |
-| upper_case(string) | string | return uppercased string | upper_case("aBc4") = "ABC4" |
-| lower_case(string) | string | return lowercased string | lower_case("aBc4") = "abc4" |
-| substring_before(string, match) | string, string | return substring before _match_ or empty string | substring_before("foobar", "bar") = "foo"
-| substring_after(string, match) | string, string | return substring after _match_ | substring_after("foobar", "ob") = "ar" |
+| string length(string) | string | return length of string | string length("foo") = 3 |
+| upper case(string) | string | return uppercased string | upper case("aBc4") = "ABC4" |
+| lower case(string) | string | return lowercased string | lower case("aBc4") = "abc4" |
+| substring before(string, match) | string, string | return substring before _match_ or empty string | substring before("foobar", "bar") = "foo"
+| substring after(string, match) | string, string | return substring after _match_ | substring after("foobar", "ob") = "ar" |
 | replace(input, pattern, replacement) | string, regular expression, replacement | return string with replacement | replace("abcd", "(ab)\|(a)", "[1=$1][2=$2]") = "[1=ab][2=]cd" |
 | contains(string, match) | string, string | check if the string contain _match_ | contains("foobar", "of") = false |
-| starts_with(string, match) | string, string | check if the string start with _match_ | starts_with("foobar", "fo") = true |
-| ends_with(string, match) | string, string | check if the string end with _match_ | ends_with("foobar", "r") = true |
+| starts with(string, match) | string, string | check if the string start with _match_ | starts with("foobar", "fo") = true |
+| ends with(string, match) | string, string | check if the string end with _match_ | ends with("foobar", "r") = true |
 | matches(input, pattern) | string, regular expression | check if the input match the _pattern_ | matches("foobar", "^fo*bar") = true |
 
 ## List Functions 
 
 | function | parameter | description | example |
 |----------|-----------|-------------|---------|
-| list_contains(list, element) | list, _any_ | check if list contain the _element_ | list_contains([1,2,3], 2) = true |
+| list contains(list, element) | list, _any_ | check if list contain the _element_ | list contains([1,2,3], 2) = true |
 | count(list)| list | size of list | count([1,2,3]) = 3 |
 | min(list) | list of numbers | return the minimum | min([1,2,3]) = 1, min(1,2,3) = 1 |
 | max(list) | list of numbers | return the maximum | max([1,2,3]) = 3, max(1,2,3) = 3 |
@@ -55,12 +55,12 @@
 | sublist(list, start position, length) | list, number, number | list with _length_ starting at _postion_ | sublist([1,2,3], 1, 2) = [1,2] |
 | append(list, items) | list, _any_ | return new list with item | append([1], 2, 3) = [1,2,3] |
 | concatenate(lists) | list of lists | return new list of both lists | concatenate([1,2],[3]) = [1,2,3] |
-| insert_before(list, position, newItem) | list, number, _any_ | return new list with _newItem_ inserted at position | insert_before([1,3],1,2) = [1,2,3] |
+| insert before(list, position, newItem) | list, number, _any_ | return new list with _newItem_ inserted at position | insert before([1,3],1,2) = [1,2,3] |
 | remove(list, position) | list, number | list without item | remove([1,2,3], 2) = [1,3] |
 | reverse(list) | list | reverse the list | reverse([1,2,3]) = [3,2,1] |
-| index_of(list, match) | list, _any_ | return ascending list of positions containing _match_ | index_of([1,2,3,2],2) = [2,4] |
+| index of(list, match) | list, _any_ | return ascending list of positions containing _match_ | index of([1,2,3,2],2) = [2,4] |
 | union(lists) | list of lists | concatenate with duplicate removal | union([1,2],[2,3]) = [1,2,3] |
-| distinct_values(list) | list | duplicate removal list | distinct_values([1,2,3,2,1]) = [1,2,3] |
+| distinct values(list) | list | duplicate removal list | distinct values([1,2,3,2,1]) = [1,2,3] |
 | flatten(list) | list | flatten nested lists | flatten(\[\[1,2\],\[\[3\]\], 4\]) = [1,2,3,4] |
 | sort(list, precedes) | list, function => boolean | return the list sorted by given function | sort(list: [3,1,4,5,2], precedes: function(x,y) x < y) = [1,2,3,4,5] |
 
