@@ -7,8 +7,10 @@
 | string | java.lang.String | "foo" |
 | boolean | java.lang.Boolean | true, false |
 | date | java.time.LocalDate | 2017-03-10 _(yyyy-MM-dd)_ |
-| time | java.time.LocalTime | 11:45:30, 13:30 _(HH:mm:ss)_ |
-| date-time | java.time.LocalDateTime | 2017-03-10T11:45:30 _(yyyy-MM-dd'T'HH:mm:ss)_ |
+| time (local) | java.time.LocalTime | 11:45:30, 13:30 _(HH:mm:ss)_ |
+| time | java.time.OffsetTime | 11:45:30+02:00 |
+| date-time (local) | java.time.LocalDateTime | 2017-03-10T11:45:30 _(yyyy-MM-dd'T'HH:mm:ss)_ |
+| date-time | java.time.DateTime | 2017-03-10T11:45:30-05:00 |
 | day-time-duration | java.time.Duration | P4D, PT2H, PT30M, P2DT12H30M12S |
 | year-month-duration | java.time.Period | P2Y, P6M, P1Y6M |
 | list | java.util.List | [ ], [1,2,3], ["a","b"] |
