@@ -321,7 +321,7 @@ instanceOf = expression7 "instance" "of" type
 type = qualifiedName
  
 // 45
-pathExpression = expression8 ( "." name )*
+pathExpression = expression8 ( "." name )* ( "[" expression "]" )
 
 // 52
 filterExpression = expression9 "[" expression "]"
