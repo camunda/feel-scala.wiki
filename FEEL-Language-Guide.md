@@ -180,6 +180,12 @@ every x in [1,2,3] satisfies x >= 2            // false
 every x in [1,2], y in [2,3] satisfies x < y   // false
 
 [1,2,3,4][item > 2]                            // [3,4]
+
+[1,2,3,4][1]                                   // 1
+[1,2,3,4][4]                                   // 4
+[1,2,3,4][-1]                                  // 4
+[1,2,3,4][-2]                                  // 3
+[1,2,3,4][5]                                   // null
 ```
 
 ### Context Expressions
