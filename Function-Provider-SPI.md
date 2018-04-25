@@ -26,19 +26,6 @@ class MyFunctionProvider extends CustomFunctionProvider {
 }
 ```
 
-You can also provide functions of unary tests which takes the input value as first argument implicitly.
-
-```scala
-val functions: Map[String, List[ValFunction]] = Map(
-    "isBlack" -> List(
-        ValFunction(
-            params = List(), 
-            invoke = { case List(ValString(s)) => if(s == "black") ValBoolean(true) else ValBoolean(false) }, 
-            requireInputVariable = true)
-     )
-)
-```
-
 If you use Java then you might implement `org.camunda.feel.spi.JavaFunctionProvider` instead.
 
 ## Register the Custom Function Provider
