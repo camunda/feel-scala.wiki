@@ -61,7 +61,7 @@
 | index of(list, match) | list, _any_ | return ascending list of positions containing _match_ | index of([1,2,3,2],2) = [2,4] |
 | union(lists) | list of lists | concatenate with duplicate removal | union([1,2],[2,3]) = [1,2,3] |
 | distinct values(list) | list | duplicate removal list | distinct values([1,2,3,2,1]) = [1,2,3] |
-| flatten(list) | list | flatten nested lists | flatten(\[\[1,2\],\[\[3\]\], 4\]) = [1,2,3,4] |
+| flatten(list) | list | flatten nested lists | `flatten([[1,2],[[3]], 4]) = [1,2,3,4]` |
 | sort(list, precedes) | list, function => boolean | return the list sorted by given function | sort(list: [3,1,4,5,2], precedes: function(x,y) x < y) = [1,2,3,4,5] |
 
 ## Numeric Functions 
