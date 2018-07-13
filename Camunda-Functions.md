@@ -3,9 +3,12 @@ If you use the FEEL engine as plugin for Camunda BPM then you use the following 
 # Functions
  
 ``` 
-now()                 // get the current time as date-time
+now()                 
+// get the current time as date-time
 
-currentUser()         // get the authenticated user id as string, or null if not set
+currentUser()         
+// get the authenticated user id as string, or null if not set
 
-currentUserGroups()   // get the authenticated user group ids as list of strings, or null if not set
+currentUserGroups()   
+// get the authenticated user group ids as list of strings, or null if not set
 ```
