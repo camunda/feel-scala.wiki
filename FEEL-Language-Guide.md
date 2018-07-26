@@ -19,7 +19,7 @@
 
 ## Unary Tests
 
-Used for an **input entry** of a decision table. The value of the input expression is used **implicitly** as first argument. The result must be either true or false.
+Used for an **input entry** of a decision table. The value of the input expression is used **implicitly** as the first argument. The result must be either true or false.
 
 ### Compare Operators
 
@@ -54,10 +54,19 @@ not(2,4)             // must not be 2 or 4
 not("foo")           // must not be 'foo'
 ```
 
+### Input Value
+
+Usually, the input value is applied implicitly. However, it can also be accessed by the special variable `?`. 
+
+This is useful for invoking a built-in function or writing a more complex test.
+
+```
+ends with(?, "@camunda.com")
+```
+
 ## Expression
 
-Can be used for all other expressions, e.g. in a decision table as input expression or output entry. If you want to use an expression for an **input entry** (because _unary tests_ is too limited) then you have to change the expression language to _feel-scala_.
-An expression takes no implicit arguments like _unary tests_.
+Can be used for all other expressions, e.g. in a decision table as input expression or output entry. An expression takes no implicit arguments like _unary tests_.
 
 ### Addition
 
@@ -227,6 +236,7 @@ x in < 3
 "bar" instance of string                            // true
 ```
 
+
 ### Functions
 
 You can define a new function by
@@ -256,4 +266,30 @@ function(x,y) external {
         method_signature: "max(int, int)" 
     } 
 }
+```
+
+### Special Properties
+
+Variables of type date, time, date-time and duration have special properties to access the individual parts.
+
+```
+date("2017-03-10").year                   
+date("2017-03-10").month                
+date("2017-03-10").day                    
+
+time("11:45:30+02:00").hour            
+time("11:45:30+02:00").minute         
+time("11:45:30+02:00").second        
+time("11:45:30+02:00").time_offset   
+
+date and time("2017-03-10T11:45:30+02:00")    
+// all properties of date and time
+
+duration("P2Y3M").years                  
+duration("P2Y3M").months               
+
+duration("P1DT2H10M30S").days      
+duration("P1DT2H10M30S").hours     
+duration("P1DT2H10M30S").minutes 
+duration("P1DT2H10M30S").seconds 
 ```
