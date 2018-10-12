@@ -263,7 +263,7 @@ It is also possible to define an external function which calls a Java method.
 function(x,y) external { 
     java: { 
         class: "java.lang.Math", 
-        method_signature: "max(int, int)" 
+        method signature: "max(int, int)" 
     } 
 }
 ```
@@ -280,7 +280,7 @@ date("2017-03-10").day
 time("11:45:30+02:00").hour            
 time("11:45:30+02:00").minute         
 time("11:45:30+02:00").second        
-time("11:45:30+02:00").time_offset   
+time("11:45:30+02:00").time offset   
 
 date and time("2017-03-10T11:45:30+02:00")    
 // all properties of date and time
