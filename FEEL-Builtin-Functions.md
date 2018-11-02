@@ -83,3 +83,10 @@
 | exp(number) | number | return the Euler’s number e raised to the power of number | exp( 5 ) = 148.4131591025766 |
 | odd(number) | number | check if the number is odd | odd(5) = true |
 | even(number) | number | check if the number is even | even(5) = false |
+
+## Context Functions 
+
+| function | parameter | description | example |
+|----------|-----------|-------------|---------|
+| get value(context, key) | context, string | return the value of the context entry with the given key | get value({foo: 123}, "foo") = 123 |
+| get entries(context) | context | return the entries of the context as list of key-value-pairs | get entries({foo: 123}) = [ { key: "foo", value: 123 } ] | 
