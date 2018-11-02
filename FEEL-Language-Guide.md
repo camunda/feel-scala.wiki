@@ -179,6 +179,9 @@ Special operators for lists: for, some, every, filter
 ```
 for x in [1,2] return x * 2                    // [2,4]
 for x in [1,2], y in [3,4] return x * y        // [3,4,6,8]
+for x in 1..3 return x * 2                     // [2,4,6]
+for x in 3..1 return x * 2                     // [6,4,2]
+for x in 1..5 return x + sum(partial)          // [1,3,7,15,31]
 
 some x in [1,2,3] satisfies x > 2              // true
 some x in [1,2,3] satisfies x > 3              // false
