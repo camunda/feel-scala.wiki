@@ -38,6 +38,7 @@
 | starts with(string, match) | string, string | check if the string start with _match_ | starts with("foobar", "fo") = true |
 | ends with(string, match) | string, string | check if the string end with _match_ | ends with("foobar", "r") = true |
 | matches(input, pattern) | string, regular expression | check if the input match the _pattern_ | matches("foobar", "^fo*bar") = true |
+| split(string, delimiter) | string, regular expression | splits the string into a list of substrings, breaking at each occurrence of the _delimiter_. | split("John Doe", "\s" ) = ["John", "Doe"] |
 
 ## List Functions 
 
@@ -48,9 +49,13 @@
 | min(list) | list of numbers | return the minimum | min([1,2,3]) = 1, min(1,2,3) = 1 |
 | max(list) | list of numbers | return the maximum | max([1,2,3]) = 3, max(1,2,3) = 3 |
 | sum(list) | list of numbers | return the sum | sum([1,2,3]) = 6, sum(1,2,3) = 6 |
+| product(list) | list of numbers | return the product | product(2, 3, 4) = 24 |
 | mean(list) | list of numbers | return arithmetic mean (average) | mean([1,2,3]) = 2, mean(1,2,3) = 2 |
-| and(list) | list of boolean | boolean conjunction | and([true,false]) = false, and(false,null,true) = false |
-| or(list) | list of boolean | boolean disjunction | or([false,true]) = true, or(false,null,true) = true |
+| median(list) | list of numbers | returns the median element of the list of numbers | median(8, 2, 5, 3, 4) = 4, median([6, 1, 2, 3]) = 2.5 |
+| stddev(list) | list of numbers | returns the standard deviation | stddev(2, 4, 7, 5) = 2.0816659994661326 |
+| mode(list) | list of numbers | return mode of the list of numbers | mode(6, 3, 9, 6, 6) = [6], mode([6, 1, 9, 6, 1]) = [1, 6] |
+| and(list) / all(list) | list of boolean | boolean conjunction | and([true,false]) = false, and(false,null,true) = false |
+| or(list) / any(list) | list of boolean | boolean disjunction | or([false,true]) = true, or(false,null,true) = true |
 | sublist(list, start position) | list, number | list starting at _position_ | sublist([1,2,3], 2) = [2,3] |
 | sublist(list, start position, length) | list, number, number | list with _length_ starting at _postion_ | sublist([1,2,3], 1, 2) = [1,2] |
 | append(list, items) | list, _any_ | return new list with item | append([1], 2, 3) = [1,2,3] |
@@ -70,4 +75,10 @@
 |----------|-----------|-------------|---------|
 | decimal(n, scale) | number, number | return n with given scale | decimal(1/3, 2) = .33, decimal(1.5, 0) = 2 |
 | floor(n) | number | return greatest integer <= n | floor(1.5) = 1, floor(-1.5) = -2 | 
+| ceiling(n) | number | return smallest integer >= n | ceiling(1.5) = 2, ceiling(-1.5) = -1 |
+| ceiling(n) | number | return smallest integer >= n | ceiling(1.5) = 2, ceiling(-1.5) = -1 |
+| ceiling(n) | number | return smallest integer >= n | ceiling(1.5) = 2, ceiling(-1.5) = -1 |
+| ceiling(n) | number | return smallest integer >= n | ceiling(1.5) = 2, ceiling(-1.5) = -1 |
+| ceiling(n) | number | return smallest integer >= n | ceiling(1.5) = 2, ceiling(-1.5) = -1 |
+| ceiling(n) | number | return smallest integer >= n | ceiling(1.5) = 2, ceiling(-1.5) = -1 |
 | ceiling(n) | number | return smallest integer >= n | ceiling(1.5) = 2, ceiling(-1.5) = -1 |
