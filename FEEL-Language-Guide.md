@@ -214,7 +214,7 @@ A value of a context can be accessed by key via '.' operator (i.e. path express)
 { a : 1, b : 2, c: (a+b) }.c                             // 3
 ```
 
-Special path and filter expression for a list of contextes.
+Special path and filter expression for a list of contexts.
 
 ```
 [ { a : "foo", b : 5 }, { a : "bar", b : 10} ].a         // ["foo", "bar"]
